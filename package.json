@@ -1,0 +1,26 @@
+{
+  "name": "nichepulse-x402",
+  "version": "1.0.0",
+  "description": "Zero-API-key market demand & saturation oracle: live App Store ratings, Hacker News launch velocity & npm OSS supply scoring. Free quick scan + $0.015 Base USDC x402 API, MCP server & $29 Validation Kit.",
+  "type": "module",
+  "main": "server.js",
+  "bin": {
+    "nichepulse-x402": "bin/cli.mjs"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/verify.mjs"
+  },
+  "keywords": [
+    "market-research",
+    "saas-validation",
+    "app-store-analytics",
+    "hacker-news",
+    "npm-supply",
+    "indie-hacker",
+    "x402",
+    "mcp",
+    "base-usdc"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#0B111C"/>
+  <rect x="4" y="4" width="56" height="56" rx="11" fill="none" stroke="#F59E0B" stroke-width="2.5"/>
+  <circle cx="32" cy="28" r="14" fill="none" stroke="#38BDF8" stroke-width="2.5"/>
+  <circle cx="32" cy="28" r="5" fill="#F59E0B"/>
+  <path d="M18 42 L28 32 L36 37 L46 21" fill="none" stroke="#10B981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="11" y="56" font-family="monospace" font-size="9" font-weight="bold" fill="#94A3B8">NICHE</text>
+</svg>

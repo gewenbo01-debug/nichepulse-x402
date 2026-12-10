@@ -1,0 +1,16 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.gewenbo01-debug/nichepulse-x402",
+  "description": "Live App Store, Hacker News & npm market demand vs saturation oracle with x402 billing.",
+  "repository": {
+    "url": "https://github.com/gewenbo01-debug/nichepulse-x402",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://nichepulse.psyverse.fun/mcp"
+    }
+  ]
+}

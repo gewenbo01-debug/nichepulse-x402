@@ -32,9 +32,12 @@ export function buildX402Discovery(baseUrl = CANONICAL_URL) {
     resources: [
       `${baseUrl}/api/market-validate`,
       `${baseUrl}/api/niche-compare`,
-      `${baseUrl}/api/market-quick`,
-      `${baseUrl}/api/sample/market-validate`,
     ],
+    endpoints: [
+      { path: "/api/market-validate", method: "GET", priceUsd: "0.015", amountAtomic: PRICING.validateAtomic },
+      { path: "/api/niche-compare", method: "GET", priceUsd: "0.01", amountAtomic: PRICING.compareAtomic },
+    ],
+    freeEndpoints: ["/api/health", "/api/sample/market-validate", "/api/market-quick", "/api/kit-manifest", "/mcp"],
     sampleUrl: `${baseUrl}/api/sample/market-validate?query=invoice%20pdf&country=us`,
     accepts: paidChallenge.accepts,
     extensions: paidChallenge.extensions,
@@ -101,65 +104,145 @@ export function buildOpenApiSpec(baseUrl = CANONICAL_URL) {
       version: SERVICE_VERSION,
       description:
         "Zero-API-key market validation & saturation oracle probing Apple App Store, Hacker News Algolia, and npm Registry.",
+      "x-guidance":
+        "Use FREE GET /api/sample/market-validate or GET /api/market-quick first. Use PAID GET/POST /api/market-validate ($0.015 Base USDC) or GET/POST /api/niche-compare ($0.01 Base USDC) via x402.",
+      contact: {
+        name: "Psyverse (gewenbo.eth)",
+        url: "https://psyverse.fun/payment",
+        email: "libertarianweb3@gmail.com",
+      },
     },
     servers: [{ url: baseUrl }],
     paths: {
       "/api/health": {
-        get: { summary: "Health check", responses: { 200: { description: "Service healthy" } } },
+        get: {
+          operationId: "healthCheck",
+          summary: "Health check",
+          security: [],
+          responses: { 200: { description: "Service healthy", content: { "application/json": { schema: { type: "object" } } } } },
+        },
       },
       "/api/sample/market-validate": {
         get: {
+          operationId: "sampleMarketValidate",
           summary: "Free live sample market demand & saturation report",
+          security: [],
           parameters: [
             { name: "query", in: "query", schema: { type: "string", default: "invoice pdf" } },
             { name: "country", in: "query", schema: { type: "string", default: "us" } },
           ],
-          responses: { 200: { description: "Market demand scorecard" } },
+          responses: { 200: { description: "Market demand scorecard", content: { "application/json": { schema: { type: "object" } } } } },
         },
       },
       "/api/market-quick": {
         get: {
+          operationId: "marketQuickValidate",
           summary: "Free market demand & saturation check",
+          security: [],
           parameters: [
             { name: "query", in: "query", required: true, schema: { type: "string" } },
             { name: "country", in: "query", schema: { type: "string", default: "us" } },
             { name: "targetPriceUsd", in: "query", schema: { type: "number", default: 29 } },
           ],
-          responses: { 200: { description: "Market validation verdict" } },
+          responses: { 200: { description: "Market validation verdict", content: { "application/json": { schema: { type: "object" } } } } },
         },
       },
       "/api/market-validate": {
         get: {
+          operationId: "marketValidateGet",
           summary: "Paid ($0.015 Base USDC x402) Multi-Oracle Market Validation & GTM Economics",
+          "x-payment-info": {
+            protocols: [{ x402: { network: "eip155:8453", asset: "USDC" } }],
+            price: { mode: "fixed", amount: "0.015", currency: "USD" },
+          },
           parameters: [
-            { name: "query", in: "query", schema: { type: "string" } },
+            { name: "query", in: "query", schema: { type: "string", default: "invoice pdf" } },
             { name: "country", in: "query", schema: { type: "string", default: "us" } },
             { name: "targetPriceUsd", in: "query", schema: { type: "number", default: 29 } },
           ],
           responses: {
-            200: { description: "Full market scorecard" },
+            200: { description: "Full market scorecard", content: { "application/json": { schema: { type: "object" } } } },
             402: { description: "x402 Payment Required ($0.015 Base USDC)" },
           },
         },
         post: {
+          operationId: "marketValidatePost",
           summary: "Paid ($0.015 Base USDC x402) Multi-Oracle Market Validation (POST)",
+          "x-payment-info": {
+            protocols: [{ x402: { network: "eip155:8453", asset: "USDC" } }],
+            price: { mode: "fixed", amount: "0.015", currency: "USD" },
+          },
+          requestBody: {
+            required: false,
+            content: {
+              "application/json": {
+                schema: {
+                  type: "object",
+                  properties: {
+                    query: { type: "string", default: "invoice pdf" },
+                    country: { type: "string", default: "us" },
+                    targetPriceUsd: { type: "number", default: 29 },
+                  },
+                },
+              },
+            },
+          },
           responses: {
-            200: { description: "Full market scorecard" },
+            200: { description: "Full market scorecard", content: { "application/json": { schema: { type: "object" } } } },
             402: { description: "x402 Payment Required ($0.015 Base USDC)" },
           },
         },
       },
       "/api/niche-compare": {
         get: {
+          operationId: "nicheCompareGet",
           summary: "Paid ($0.01 Base USDC x402) Side-by-Side 2-4 Niche Opportunity Ranking",
+          "x-payment-info": {
+            protocols: [{ x402: { network: "eip155:8453", asset: "USDC" } }],
+            price: { mode: "fixed", amount: "0.01", currency: "USD" },
+          },
           parameters: [
-            { name: "queries", in: "query", schema: { type: "string" } },
+            { name: "queries", in: "query", schema: { type: "string", default: "invoice pdf,mcp security" } },
             { name: "country", in: "query", schema: { type: "string", default: "us" } },
           ],
           responses: {
-            200: { description: "Ranked niche comparison" },
+            200: { description: "Ranked niche comparison", content: { "application/json": { schema: { type: "object" } } } },
             402: { description: "x402 Payment Required ($0.01 Base USDC)" },
           },
+        },
+        post: {
+          operationId: "nicheComparePost",
+          summary: "Paid ($0.01 Base USDC x402) Side-by-Side 2-4 Niche Opportunity Ranking (POST)",
+          "x-payment-info": {
+            protocols: [{ x402: { network: "eip155:8453", asset: "USDC" } }],
+            price: { mode: "fixed", amount: "0.01", currency: "USD" },
+          },
+          requestBody: {
+            required: false,
+            content: {
+              "application/json": {
+                schema: {
+                  type: "object",
+                  properties: {
+                    queries: { type: "string", default: "invoice pdf,mcp security" },
+                    country: { type: "string", default: "us" },
+                  },
+                },
+              },
+            },
+          },
+          responses: {
+            200: { description: "Ranked niche comparison", content: { "application/json": { schema: { type: "object" } } } },
+            402: { description: "x402 Payment Required ($0.01 Base USDC)" },
+          },
+        },
+      },
+      "/mcp": {
+        post: {
+          operationId: "mcpRpc",
+          summary: "Streamable HTTP MCP server endpoint",
+          security: [],
+          responses: { 200: { description: "JSON-RPC 2.0 MCP response", content: { "application/json": { schema: { type: "object" } } } } },
         },
       },
     },

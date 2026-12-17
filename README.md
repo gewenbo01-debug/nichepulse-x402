@@ -1,5 +1,7 @@
 # NichePulse x402
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-gewenbo01-debug-nichepulse-x402-8b10fb50/badge.svg)](https://www.tensorblock.co/mcp/servers/github-gewenbo01-debug-nichepulse-x402-8b10fb50)
+
 Zero-API-key market demand & saturation oracle for indie hackers, SaaS builders, and autonomous AI agents. Probes Apple App Store rating volume, Hacker News launch velocity, and npm open-source supply to return a deterministic Blue-Ocean Opportunity Score (0-100), weak-incumbent signals, and $10k/mo GTM unit economics.
 
 ## Links
